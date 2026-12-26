@@ -66,7 +66,7 @@ table.bilingual td{display:block;width:auto!important;padding:2px 0;border-botto
 <div class="sub">BBC 6 Minute English · 每周一期 · 通勤听力</div></header>
 <a class="back" href="./">← 返回专栏首页</a>
 <h1 style="font-size:22px;margin:6px 0 4px">Are microplastics harming us?</h1>
-<div class="sub" style="margin-bottom:16px">2026-11-19 · BBC 6 Minute English</div><audio controls preload="metadata" src="https://downloads.bbc.co.uk/learningenglish/features/6min/261119_6_minute_english_are_microplastics_harming_us_download.mp3"></audio>
+<div class="sub" style="margin-bottom:16px">2026-11-19 · BBC 6 Minute English</div><audio controls crossorigin="anonymous" preload="metadata" src="https://downloads.bbc.co.uk/learningenglish/features/6min/261119_6_minute_english_are_microplastics_harming_us_download.mp3"></audio>
 <a class="dl" href="https://downloads.bbc.co.uk/learningenglish/features/6min/261119_6_minute_english_are_microplastics_harming_us_download.mp3" download>⬇ 下载音频（时长 6:43，直链）</a>
 <div class="tip"><b>播放说明：</b>这一集本周要听约 18 遍。点上面的播放键或下载到车载播放器。
 开车时只听，不要看文本。</div><h2>一、本集摘要</h2><p>本期 6 Minute English 由 Becca 和 Phil 主持，聊的是微塑料是否正在危害我们的健康。节目从“你每天使用多少塑料”这个问题切入，指出微塑料是肉眼看不见的微小塑料碎片，可能通过食品包装和食物制作进入人体；科学家们对此越来越担心，但微塑料对健康的长期影响究竟如何，目前还不清楚。两位主持人还讲解了 marine、exposure 等本期相关的英文表达。</p><h2>二、核心表达</h2><div class="vocab"><div><b>microplastics</b><br>微塑料
@@ -113,7 +113,13 @@ table.bilingual td{display:block;width:auto!important;padding:2px 0;border-botto
 <td style="width:46%"><span class="en">Release date: 19 November 2026.</span></td>
 <td style="width:38%" class="zh">发布日期：2026 年 11 月 19 日。</td></tr></tbody></table><a class="back" href="./">← 返回专栏首页</a><footer>由 Minis 自动生成 · <a href="https://wywon.com">wywon.com</a></footer>
 <script>
-(function(){var a=document.querySelector('audio');if(!a)return;a.crossOrigin='anonymous';var done=false;
-a.addEventListener('play',function(){if(done)return;done=true;try{var C=window.AudioContext||window.webkitAudioContext;var ctx=new C();var src=ctx.createMediaElementSource(a);var g=ctx.createGain();g.gain.value=2.2;var comp=ctx.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=12;src.connect(g);g.connect(comp);comp.connect(ctx.destination);if(ctx.state==='suspended')ctx.resume();}catch(e){}});})();
+(function(){var a=document.querySelector('audio');if(!a)return;var ctx=null;
+function init(){if(ctx){if(ctx.state==='suspended')ctx.resume();return;}
+try{var C=window.AudioContext||window.webkitAudioContext;ctx=new C();
+var src=ctx.createMediaElementSource(a);var g=ctx.createGain();g.gain.value=2.5;
+var comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=20;comp.ratio.value=12;
+src.connect(g);g.connect(comp);comp.connect(ctx.destination);ctx.resume();}catch(e){}}
+a.addEventListener('pointerdown',init);a.addEventListener('touchstart',init,{passive:true});
+a.addEventListener('play',init);})();
 </script>
 </body></html>

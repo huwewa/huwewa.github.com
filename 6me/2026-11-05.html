@@ -66,7 +66,7 @@ table.bilingual td{display:block;width:auto!important;padding:2px 0;border-botto
 <div class="sub">BBC 6 Minute English · 每周一期 · 通勤听力</div></header>
 <a class="back" href="./">← 返回专栏首页</a>
 <h1 style="font-size:22px;margin:6px 0 4px">Could vaccines cure cancer?</h1>
-<div class="sub" style="margin-bottom:16px">2026-11-05 · BBC 6 Minute English</div><audio controls preload="metadata" src="audio/2026-11-05.mp3"></audio>
+<div class="sub" style="margin-bottom:16px">2026-11-05 · BBC 6 Minute English</div><audio controls crossorigin="anonymous" preload="metadata" src="audio/2026-11-05.mp3"></audio>
 <a class="dl" href="audio/2026-11-05.mp3" download>⬇ 下载音频 (3.5 MB)</a>
 <div class="tip"><b>播放说明：</b>这一集本周要听约 18 遍。点上面的播放键或下载到车载播放器。
 开车时只听，不要看文本。</div><h2>一、本集摘要</h2><p>本期节目讨论疫苗能否治疗癌症。科学家正在研发个性化癌症疫苗，通过测序肿瘤DNA，将突变信息放入RNA疫苗，训练免疫系统识别并攻击癌细胞，以减少放化疗副作用。嘉宾Anne Willis表示该领域虽经历多次“假曙光”，但近期取得突破，技术正逐步展现潜力。节目还介绍了相关词汇，并揭晓全球最常见癌症为肺癌。</p><h2>二、核心表达</h2><div class="vocab"><div><b>a long time coming</b><br>姗姗来迟；历经许久才实现
@@ -139,7 +139,13 @@ table.bilingual td{display:block;width:auto!important;padding:2px 0;border-botto
 <td style="width:46%"><span class="en">No. The vaccine being tested is used to treat people after they&#x27;ve had a tumour removed.</span></td>
 <td style="width:38%" class="zh">不是。正在测试的疫苗用于治疗已切除肿瘤的人。</td></tr></tbody></table><a class="back" href="./">← 返回专栏首页</a><footer>由 Minis 自动生成 · <a href="https://wywon.com">wywon.com</a></footer>
 <script>
-(function(){var a=document.querySelector('audio');if(!a)return;a.crossOrigin='anonymous';var done=false;
-a.addEventListener('play',function(){if(done)return;done=true;try{var C=window.AudioContext||window.webkitAudioContext;var ctx=new C();var src=ctx.createMediaElementSource(a);var g=ctx.createGain();g.gain.value=2.2;var comp=ctx.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=12;src.connect(g);g.connect(comp);comp.connect(ctx.destination);if(ctx.state==='suspended')ctx.resume();}catch(e){}});})();
+(function(){var a=document.querySelector('audio');if(!a)return;var ctx=null;
+function init(){if(ctx){if(ctx.state==='suspended')ctx.resume();return;}
+try{var C=window.AudioContext||window.webkitAudioContext;ctx=new C();
+var src=ctx.createMediaElementSource(a);var g=ctx.createGain();g.gain.value=2.5;
+var comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=20;comp.ratio.value=12;
+src.connect(g);g.connect(comp);comp.connect(ctx.destination);ctx.resume();}catch(e){}}
+a.addEventListener('pointerdown',init);a.addEventListener('touchstart',init,{passive:true});
+a.addEventListener('play',init);})();
 </script>
 </body></html>

@@ -66,7 +66,7 @@ table.bilingual td{display:block;width:auto!important;padding:2px 0;border-botto
 <div class="sub">BBC 6 Minute English · 每周一期 · 通勤听力</div></header>
 <a class="back" href="./">← 返回专栏首页</a>
 <h1 style="font-size:22px;margin:6px 0 4px">The future of Vietnam’s coffee</h1>
-<div class="sub" style="margin-bottom:16px">2026-12-10 · BBC 6 Minute English</div><audio controls preload="metadata" src="https://downloads.bbc.co.uk/learningenglish/features/6min/261210_6_minute_english_the_future_of_vietnams_coffee_download.mp3"></audio>
+<div class="sub" style="margin-bottom:16px">2026-12-10 · BBC 6 Minute English</div><audio controls crossorigin="anonymous" preload="metadata" src="https://downloads.bbc.co.uk/learningenglish/features/6min/261210_6_minute_english_the_future_of_vietnams_coffee_download.mp3"></audio>
 <a class="dl" href="https://downloads.bbc.co.uk/learningenglish/features/6min/261210_6_minute_english_the_future_of_vietnams_coffee_download.mp3" download>⬇ 下载音频（时长 6:40，直链）</a>
 <div class="tip"><b>播放说明：</b>这一集本周要听约 18 遍。点上面的播放键或下载到车载播放器。
 开车时只听，不要看文本。</div><h2>一、本集摘要</h2><p>本期 6 Minute English 由 Neil 和 Georgie 主持，聊的是越南咖啡的未来。节目从每天喝几杯咖啡切入：英国人爱喝茶，但也爱喝咖啡，甚至有人更喜欢咖啡；接着谈到咖啡种在哪里、气候变化如何影响包括越南在内的所有咖啡种植者，以及它最终可能改变我们用来做咖啡的咖啡豆的种类，并讲解了 fess up、busted 等本期相关的英文表达。</p><h2>二、核心表达</h2><div class="vocab"><div><b>a cup of tea</b><br>一杯茶
@@ -115,7 +115,13 @@ table.bilingual td{display:block;width:auto!important;padding:2px 0;border-botto
 <td style="width:46%"><span class="en">Release date: 10 December 2026.</span></td>
 <td style="width:38%" class="zh">发布日期：2026 年 12 月 10 日。</td></tr></tbody></table><a class="back" href="./">← 返回专栏首页</a><footer>由 Minis 自动生成 · <a href="https://wywon.com">wywon.com</a></footer>
 <script>
-(function(){var a=document.querySelector('audio');if(!a)return;a.crossOrigin='anonymous';var done=false;
-a.addEventListener('play',function(){if(done)return;done=true;try{var C=window.AudioContext||window.webkitAudioContext;var ctx=new C();var src=ctx.createMediaElementSource(a);var g=ctx.createGain();g.gain.value=2.2;var comp=ctx.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=12;src.connect(g);g.connect(comp);comp.connect(ctx.destination);if(ctx.state==='suspended')ctx.resume();}catch(e){}});})();
+(function(){var a=document.querySelector('audio');if(!a)return;var ctx=null;
+function init(){if(ctx){if(ctx.state==='suspended')ctx.resume();return;}
+try{var C=window.AudioContext||window.webkitAudioContext;ctx=new C();
+var src=ctx.createMediaElementSource(a);var g=ctx.createGain();g.gain.value=2.5;
+var comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=20;comp.ratio.value=12;
+src.connect(g);g.connect(comp);comp.connect(ctx.destination);ctx.resume();}catch(e){}}
+a.addEventListener('pointerdown',init);a.addEventListener('touchstart',init,{passive:true});
+a.addEventListener('play',init);})();
 </script>
 </body></html>
