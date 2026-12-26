@@ -126,4 +126,8 @@ table.bilingual td{display:block;width:auto!important;padding:2px 0;border-botto
 <td style="width:38%" class="zh">查看 6 Minute English 的全部节目。</td></tr><tr><td style="width:16%"><span class="speaker">Host</span></td>
 <td style="width:46%"><span class="en">The BBC is not responsible for the content of external sites.</span></td>
 <td style="width:38%" class="zh">BBC 对外部网站的内容不承担责任。</td></tr></tbody></table><a class="back" href="./">← 返回专栏首页</a><footer>由 Minis 自动生成 · <a href="https://wywon.com">wywon.com</a></footer>
+<script>
+(function(){var a=document.querySelector('audio');if(!a)return;a.crossOrigin='anonymous';var done=false;
+a.addEventListener('play',function(){if(done)return;done=true;try{var C=window.AudioContext||window.webkitAudioContext;var ctx=new C();var src=ctx.createMediaElementSource(a);var g=ctx.createGain();g.gain.value=2.2;var comp=ctx.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=12;src.connect(g);g.connect(comp);comp.connect(ctx.destination);if(ctx.state==='suspended')ctx.resume();}catch(e){}});})();
+</script>
 </body></html>
