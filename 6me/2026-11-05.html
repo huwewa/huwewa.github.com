@@ -139,13 +139,21 @@ table.bilingual td{display:block;width:auto!important;padding:2px 0;border-botto
 <td style="width:46%"><span class="en">No. The vaccine being tested is used to treat people after they&#x27;ve had a tumour removed.</span></td>
 <td style="width:38%" class="zh">不是。正在测试的疫苗用于治疗已切除肿瘤的人。</td></tr></tbody></table><a class="back" href="./">← 返回专栏首页</a><footer>由 Minis 自动生成 · <a href="https://wywon.com">wywon.com</a></footer>
 <script>
-(function(){var a=document.querySelector('audio');if(!a)return;var ctx=null;
-function init(){if(ctx){if(ctx.state==='suspended')ctx.resume();return;}
+(function(){var a=document.querySelector('audio');if(!a)return;var ctx=null,g=null;
+var btn=document.createElement('button');btn.textContent='▶ 增益播放（3.5倍音量）';
+btn.style.cssText='display:block;width:100%;padding:14px;margin:0 0 10px;font-size:17px;border-radius:10px;border:1px solid var(--acc2,#888);background:var(--acc,#2a7);color:#fff;';
+var st=document.createElement('div');st.style.cssText='font-size:13px;margin:0 0 10px;opacity:.75';
+st.textContent='点上面的按钮播放才有增益；直接点播放器自带播放键可能没有。';
+a.parentNode.insertBefore(btn,a);a.parentNode.insertBefore(st,a);
+function init(){if(ctx){if(ctx.state==='suspended')ctx.resume();return true;}
 try{var C=window.AudioContext||window.webkitAudioContext;ctx=new C();
-var src=ctx.createMediaElementSource(a);var g=ctx.createGain();g.gain.value=3.5;
+var src=ctx.createMediaElementSource(a);g=ctx.createGain();g.gain.value=3.5;
 var comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=20;comp.ratio.value=12;
-src.connect(g);g.connect(comp);comp.connect(ctx.destination);ctx.resume();}catch(e){}}
-a.addEventListener('pointerdown',init);a.addEventListener('touchstart',init,{passive:true});
-a.addEventListener('play',init);})();
+src.connect(g);g.connect(comp);comp.connect(ctx.destination);ctx.resume();return true;}catch(e){st.textContent='增益初始化失败：'+e.message;return false;}}
+btn.addEventListener('click',function(){init();
+if(a.paused){a.play();btn.textContent='⏸ 暂停';}else{a.pause();btn.textContent='▶ 增益播放（3.5倍音量）';}
+setTimeout(function(){st.textContent='增益状态：'+(ctx?ctx.state:'未初始化')+' · 倍数 3.5';},300);});
+a.addEventListener('pause',function(){btn.textContent='▶ 增益播放（3.5倍音量）';});
+a.addEventListener('play',function(){btn.textContent='⏸ 暂停';});})();
 </script>
 </body></html>
