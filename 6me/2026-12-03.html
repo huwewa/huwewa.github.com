@@ -120,7 +120,7 @@ table.bilingual td{display:block;width:auto!important;padding:2px 0;border-botto
 (function(){var a=document.querySelector('audio');if(!a)return;var ctx=null;
 function init(){if(ctx){if(ctx.state==='suspended')ctx.resume();return;}
 try{var C=window.AudioContext||window.webkitAudioContext;ctx=new C();
-var src=ctx.createMediaElementSource(a);var g=ctx.createGain();g.gain.value=2.5;
+var src=ctx.createMediaElementSource(a);var g=ctx.createGain();g.gain.value=3.5;
 var comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=20;comp.ratio.value=12;
 src.connect(g);g.connect(comp);comp.connect(ctx.destination);ctx.resume();}catch(e){}}
 a.addEventListener('pointerdown',init);a.addEventListener('touchstart',init,{passive:true});
